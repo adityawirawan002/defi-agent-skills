@@ -1,0 +1,19 @@
+{
+  "name": "defi-agent-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-dependency Agent Skills (SKILL.md) for Polymarket CLOB V2 trading, 59-chain AgentRoute swaps/bridges, and Solana Rug-Shield + Jupiter Ultra V2 routing.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adityawirawan002/defi-agent-skills.git"
+  },
+  "scripts": {
+    "test": "node --test test/validate-skills.mjs",
+    "test:offline": "SKIP_LIVE=1 node --test test/validate-skills.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

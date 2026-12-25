@@ -1,0 +1,103 @@
+---
+name: polymarket-clob-v2
+description: Scan live Polymarket whale prints, multi-wallet convergence clusters, and UMA Optimistic Oracle disputes, compute CLOB V2 orderbook VWAP/Quarter-Kelly sizing, and build or locally sign non-custodial EIP-712 CLOB V2 orders via @moni73/sharp-poly-cli or MCP.
+license: MIT
+metadata:
+  author: adityawirawan002
+  version: "1.1.0"
+  mcp_registry: io.github.adityawirawan002/sharp-polymarket
+  npm: "@moni73/sharp-poly-cli"
+  repository: https://github.com/adityawirawan002/sharp-poly-cli
+---
+
+# Polymarket CLOB V2 Trading & Whale Intelligence
+
+Use this skill whenever the user asks to research Polymarket orderflow, monitor whale trades or multi-wallet clusters, inspect UMA Optimistic Oracle disputes, evaluate CLOB V2 orderbook liquidity/slippage/Kelly sizing, or build/execute non-custodial Polymarket CLOB V2 orders.
+
+## Access Surfaces (Zero API Keys, Zero KYC)
+
+1. **CLI (`@moni73/sharp-poly-cli`, zero dependencies, Node 20+):**
+   - Run directly via `npx @moni73/sharp-poly-cli <command>`.
+2. **Official MCP Server (`io.github.adityawirawan002/sharp-polymarket`):**
+   - **Remote Streamable HTTP:** `https://sharp.monis.dpdns.org/mcp`
+   - **Local stdio bridge:** `npx -y @moni73/sharp-poly-cli mcp`
+3. **Web Terminal:** `https://sharp.monis.dpdns.org`
+
+## Core Workflows
+
+### 1. Live Whale Print Scanner
+Scan high-notional Polymarket Data API v2 prints (use `--json` for structured agent parsing):
+
+```bash
+npx @moni73/sharp-poly-cli whales --min-usd 5000 --limit 10 --json
+```
+
+MCP equivalent: call `sharp_scan_whales` (or `get_sharp_signals` for the free top-8 headline feed).
+
+### 2. Multi-Wallet Convergence Clusters
+Detect 3+ distinct wallets accumulating the same outcome inside a sliding window:
+
+```bash
+npx @moni73/sharp-poly-cli clusters --min-wallets 3 --json
+```
+
+MCP equivalent: call `sharp_scan_clusters`.
+
+### 3. UMA Optimistic Oracle Dispute Radar
+Inspect live `disputed` and `proposed` markets, dispute rounds, UMA bonds, and challenge-window spreads before trading resolution-sensitive events:
+
+```bash
+npx @moni73/sharp-poly-cli uma --status disputed --json
+```
+
+MCP equivalent: call `sharp_scan_uma_disputes` or `get_uma_disputes`.
+
+### 4. CLOB V2 Orderbook Depth, VWAP & Quarter-Kelly Sizing
+Walk live bids/asks for a target USD size, estimate slippage in bps, and compute EV + Quarter-Kelly stake given a belief probability `--prob`:
+
+```bash
+npx @moni73/sharp-poly-cli book <tokenId-or-market-slug> --usd 250 --prob 0.62 --json
+```
+
+MCP equivalent: call `sharp_orderbook_sizing`.
+
+### 5. Non-Custodial CLOB V2 Order Building & Local EIP-712 Signing
+**Always start in dry-run mode** (default) to inspect the CLOB V2 `Order` struct, verifying contract (`Protocol V2` domain v3 / `CTF` / `NegRisk` domain v2), tick-precision amounts, and fee estimate:
+
+```bash
+npx @moni73/sharp-poly-cli trade \
+  --slug <market-slug> \
+  --outcome Yes \
+  --side BUY \
+  --price 0.52 \
+  --usd 25 \
+  --type GTC
+```
+
+MCP equivalent: call `sharp_build_clob_v2_order` to obtain the unsigned EIP-712 payload for external wallet signing.
+
+Only when the user explicitly confirms execution and provides their own local key via `POLY_PRIVATE_KEY` (never echo or log it), run with `--execute`:
+
+```bash
+POLY_PRIVATE_KEY=0x... npx @moni73/sharp-poly-cli trade \
+  --slug <market-slug> \
+  --outcome Yes \
+  --side BUY \
+  --price 0.52 \
+  --usd 25 \
+  --type GTC \
+  --execute
+```
+
+For Polymarket Proxy (`--sig-type 1`) or Safe (`--sig-type 2`) wallets, pass `--maker <polymarket_funder_address>`.
+
+## Transparent Builder Fee & Security Boundaries
+
+- **100% Non-Custodial:** All Keccak-256, secp256k1 EIP-712 (`ClobAuth` + CLOB V2 `Order`), and L2 HMAC-SHA256 signatures run locally. Private keys never leave the user's machine.
+- **Transparent Builder Fee:** Executed CLOB V2 orders attach Sharp's active Polymarket CLOB V2 `bytes32` builder code (`0xa5fb30003b1d2a747f6bfe19a75976b0ef9641641d351e20ee205c81adad1a88`), which applies a **15 bps taker / 5 bps maker** protocol-native builder fee.
+- **Live Verification:** Inspect active builder status and contracts anytime via:
+  ```bash
+  npx @moni73/sharp-poly-cli builder
+  curl -sS https://sharp.monis.dpdns.org/api/builder/config
+  ```
+- **Agent Safety Rules:** Never run `--execute` without explicit user confirmation of market slug, outcome, side, price, and USD size. Always check UMA dispute status before trading markets close to resolution.
