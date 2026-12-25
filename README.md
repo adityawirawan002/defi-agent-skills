@@ -35,6 +35,10 @@ git clone --depth 1 https://github.com/adityawirawan002/defi-agent-skills.git /t
       "command": "npx",
       "args": ["-y", "@moni73/sharp-poly-cli", "mcp"]
     },
+    "solana-rug-swap": {
+      "command": "npx",
+      "args": ["-y", "@moni73/solana-rug-swap-mcp"]
+    },
     "agentroute": {
       "url": "https://route.monis.dpdns.org/mcp"
     }
@@ -42,15 +46,19 @@ git clone --depth 1 https://github.com/adityawirawan002/defi-agent-skills.git /t
 }
 ```
 
-Remote Streamable HTTP MCP for Sharp Polymarket is also available at `https://sharp.monis.dpdns.org/mcp`.
+Remote Streamable HTTP MCP endpoints are also available at `https://sharp.monis.dpdns.org/mcp`, `https://swap.monis.dpdns.org/mcp`, and `https://route.monis.dpdns.org/mcp`.
+
+**Python AI-Agent SDKs (OpenAI Agents SDK, LangChain, CrewAI & raw function calling):**
+- [`defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) — zero-dependency Python toolpack wrapping all 3 live DeFi MCP rails.
+- [`polymarket-copy-trading-bot`](https://github.com/adityawirawan002/polymarket-copy-trading-bot) — non-custodial Python Polymarket whale copy-trading bot (dry-run by default).
 
 ## Included Skills & Live Tool Matrix
 
 | Skill | Path | Primary CLI / API / MCP | Capabilities | Transparent Fee (Executed Trades Only) |
 |---|---|---|---|---|
-| **Polymarket CLOB V2** | [`skills/polymarket-clob-v2/SKILL.md`](./skills/polymarket-clob-v2/SKILL.md) | [`@moni73/sharp-poly-cli`](https://github.com/adityawirawan002/sharp-poly-cli) · MCP `io.github.adityawirawan002/sharp-polymarket` | Live whale scanner, multi-wallet convergence clusters, UMA OracleWatch disputes, CLOB V2 VWAP & Quarter-Kelly sizing, local EIP-712 CLOB V2 order signing | **15 bps taker / 5 bps maker** CLOB V2 builder code (`0xa5fb3000...ad1a88`) |
+| **Polymarket CLOB V2** | [`skills/polymarket-clob-v2/SKILL.md`](./skills/polymarket-clob-v2/SKILL.md) | [`@moni73/sharp-poly-cli`](https://github.com/adityawirawan002/sharp-poly-cli) · MCP `io.github.adityawirawan002/sharp-polymarket` · [`polymarket-copy-trading-bot`](https://github.com/adityawirawan002/polymarket-copy-trading-bot) · [`defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) | Live whale scanner, `top-whales` leaderboard, `mirror` wallet copy-trading, multi-wallet convergence clusters, UMA OracleWatch disputes, CLOB V2 VWAP & Quarter-Kelly sizing, local EIP-712 CLOB V2 order signing | **15 bps taker / 5 bps maker** CLOB V2 builder code (`0xa5fb3000...ad1a88`) |
 | **59-Chain AgentRoute** | [`skills/cross-chain-agentroute/SKILL.md`](./skills/cross-chain-agentroute/SKILL.md) | [`@moni73/swap-widget`](https://github.com/adityawirawan002/cross-chain-swap-widget) (`agentroute-cli`) · MCP `io.github.adityawirawan002/agentroute` | 59-chain bridge comparisons (Relay, Across, deBridge, LI.FI, Mayan), 7-chain DEX aggregation (KyberSwap, ParaSwap v6.2, 0x v2, Jupiter Ultra V2), MEV-protected CoW Swap quotes, unsigned calldata | **20–40 bps net** protocol-native integrator fee (quotes & builds free) |
-| **Solana Rug Shield + Swap** | [`skills/solana-rug-swap/SKILL.md`](./skills/solana-rug-swap/SKILL.md) | [`moni-swap`](https://github.com/adityawirawan002/moni-swap) (`https://swap.monis.dpdns.org/api/safety`) | Pre-swap SPL/Token-2022 mint & freeze authority checks, DexScreener liquidity/age/ratio rubric, non-custodial Jupiter Ultra V2 quote & execute | **0.50% gross / 0.40% net** Jupiter Referral PDA (safety & quotes free) |
+| **Solana Rug Shield + Swap** | [`skills/solana-rug-swap/SKILL.md`](./skills/solana-rug-swap/SKILL.md) | [`@moni73/solana-rug-swap-mcp`](https://github.com/adityawirawan002/solana-rug-swap-mcp) · MCP `io.github.adityawirawan002/solana-rug-swap` · [`moni-swap`](https://github.com/adityawirawan002/moni-swap) | Pre-swap SPL/Token-2022 mint & freeze authority checks, DexScreener liquidity/age/ratio rubric, atomic safe swap plans, non-custodial Jupiter Ultra V2 quote & execute | **0.50% gross / 0.40% net** Jupiter Referral PDA (safety & quotes free) |
 
 ## Security & Verification
 

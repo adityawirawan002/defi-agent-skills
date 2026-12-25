@@ -1,10 +1,10 @@
 ---
 name: polymarket-clob-v2
-description: Scan live Polymarket whale prints, multi-wallet convergence clusters, and UMA Optimistic Oracle disputes, compute CLOB V2 orderbook VWAP/Quarter-Kelly sizing, and build or locally sign non-custodial EIP-712 CLOB V2 orders via @moni73/sharp-poly-cli or MCP.
+description: Scan live Polymarket whale prints, top-whales leaderboard, wallet mirror copy-trading, multi-wallet convergence clusters, and UMA Optimistic Oracle disputes, compute CLOB V2 orderbook VWAP/Quarter-Kelly sizing, and build or locally sign non-custodial EIP-712 CLOB V2 orders via @moni73/sharp-poly-cli, Python SDK, or MCP.
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.1.0"
+  version: "1.2.0"
   mcp_registry: io.github.adityawirawan002/sharp-polymarket
   npm: "@moni73/sharp-poly-cli"
   repository: https://github.com/adityawirawan002/sharp-poly-cli
@@ -21,7 +21,10 @@ Use this skill whenever the user asks to research Polymarket orderflow, monitor 
 2. **Official MCP Server (`io.github.adityawirawan002/sharp-polymarket`):**
    - **Remote Streamable HTTP:** `https://sharp.monis.dpdns.org/mcp`
    - **Local stdio bridge:** `npx -y @moni73/sharp-poly-cli mcp`
-3. **Web Terminal:** `https://sharp.monis.dpdns.org`
+3. **Python Automation & Agent Toolpacks:**
+   - **Copy-Trading Bot:** [`adityawirawan002/polymarket-copy-trading-bot`](https://github.com/adityawirawan002/polymarket-copy-trading-bot) (dry-run by default)
+   - **AI-Agent Python SDK (OpenAI / LangChain / CrewAI):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py)
+4. **Web Terminal & Copy Whales:** `https://sharp.monis.dpdns.org` (`/?tab=copy`) · GitHub Pages: `https://adityawirawan002.github.io/sharp-poly-cli/` · HF Space: `https://huggingface.co/spaces/Moni73/polymarket-whale-radar`
 
 ## Core Workflows
 
@@ -33,6 +36,24 @@ npx @moni73/sharp-poly-cli whales --min-usd 5000 --limit 10 --json
 ```
 
 MCP equivalent: call `sharp_scan_whales` (or `get_sharp_signals` for the free top-8 headline feed).
+
+### 1b. Top Profitable Whales Leaderboard (`top-whales`)
+Rank weekly, daily, monthly, or all-time profitable Polymarket whales with PnL, volume, and Copy Whale URLs:
+
+```bash
+npx @moni73/sharp-poly-cli top-whales --period week --sort PNL --limit 10 --json
+```
+
+MCP equivalent: call `sharp_top_whales` (or Python `polymarket_top_whales` in `defi-agent-tools-py`).
+
+### 1c. Live Wallet Position Mirror (`mirror`)
+Inspect any Polymarket `0x` wallet's live open positions (`tokenId`, avg/live price, unrealized PnL) and generate non-custodial CLOB V2 mirror commands:
+
+```bash
+npx @moni73/sharp-poly-cli mirror 0x4bff30af91642dc7d2b19a8664378fe55c45fc26 --limit 15 --json
+```
+
+MCP equivalent: call `sharp_mirror_wallet` (or run continuous dry-run/live mirroring with `polymarket-copy-trading-bot`).
 
 ### 2. Multi-Wallet Convergence Clusters
 Detect 3+ distinct wallets accumulating the same outcome inside a sliding window:

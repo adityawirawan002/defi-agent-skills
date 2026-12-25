@@ -4,7 +4,9 @@ description: Run pre-swap Solana Rug Shield safety checks (mint/freeze authority
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.0.0"
+  version: "1.1.0"
+  mcp_registry: io.github.adityawirawan002/solana-rug-swap
+  npm: "@moni73/solana-rug-swap-mcp"
   repository: https://github.com/adityawirawan002/moni-swap
   api_base: https://swap.monis.dpdns.org
 ---
@@ -20,6 +22,8 @@ Use this skill whenever the user asks to check a Solana SPL/Token-2022 mint for 
 - **Signed Transaction Relay:** `POST https://swap.monis.dpdns.org/api/execute`
 - **Service Health & Fee Config:** `GET https://swap.monis.dpdns.org/api/health`
 - **Web Rug-Shield + Swap Terminal (Deep Link):** `https://swap.monis.dpdns.org/token/<MINT>`
+- **Official MCP Server (`io.github.adityawirawan002/solana-rug-swap`):** Remote `https://swap.monis.dpdns.org/mcp` or stdio `npx -y @moni73/solana-rug-swap-mcp`
+- **Python AI-Agent SDK:** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`solana_rug_check`, `solana_swap_quote`, `solana_safe_swap_plan`)
 - **MCP Deep-Link Helper:** `get_solana_safety_swap_link` on `https://route.monis.dpdns.org/mcp`
 
 ## Mandatory Pre-Swap Workflow
