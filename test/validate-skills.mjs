@@ -16,6 +16,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SKILLS_DIR = path.join(ROOT, "skills");
 const EXPECTED_SKILLS = [
   "polymarket-clob-v2",
+  "polymarket-perps-funding",
   "cross-chain-agentroute",
   "solana-rug-swap",
 ];
@@ -87,6 +88,18 @@ test("skill-specific canonical tooling, MCP registries, and fee disclosures are 
   assert.ok(sol.includes("https://swap.monis.dpdns.org/api/execute"));
   assert.ok(sol.includes("0.50%"));
   assert.ok(sol.includes("6Cso17UYVR6cJ83B7uudT8wpsLbrC5ithq3xuJyDs3VV"));
+
+  const perps = fs.readFileSync(
+    path.join(SKILLS_DIR, "polymarket-perps-funding", "SKILL.md"),
+    "utf8"
+  );
+  assert.ok(perps.includes("https://funding.monis.dpdns.org/api/polymarket-perps"));
+  assert.ok(perps.includes("https://funding.monis.dpdns.org/api/opportunities"));
+  assert.ok(perps.includes("get_polymarket_perps_funding"));
+  assert.ok(perps.includes("@moni73/defi-agent-tools"));
+  assert.ok(perps.includes("defi-agent-tools-py"));
+  assert.ok(perps.includes("route.monis.dpdns.org"));
+  assert.ok(perps.includes("@moni73/swap-widget"));
 });
 
 test("README and LICENSE are complete and reference all skills", () => {
@@ -179,4 +192,26 @@ test("live smoke: Solana Rug Shield health & USDC safety check", { skip: SKIP_LI
   assert.equal(safety.mint?.address, "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");
   assert.ok(["SAFE", "CAUTION", "DANGER"].includes(safety.verdict));
   assert.equal(typeof safety.score, "number");
+});
+
+test("live smoke: Polymarket Perps Funding API & MCP tools", { skip: SKIP_LIVE }, async () => {
+  const perpsRes = await fetch("https://funding.monis.dpdns.org/api/polymarket-perps?limit=3");
+  assert.equal(perpsRes.status, 200);
+  const perps = await perpsRes.json();
+  assert.equal(perps.ok, true);
+  assert.equal(perps.venue, "polymarket_perps");
+  assert.ok(typeof perps.totalMarkets === "number" && perps.totalMarkets >= 50);
+  assert.ok(Array.isArray(perps.markets) && perps.markets.length > 0);
+
+  const mcpRes = await fetch("https://funding.monis.dpdns.org/mcp", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+  });
+  assert.equal(mcpRes.status, 200);
+  const mcp = await mcpRes.json();
+  const names = new Set((mcp.result?.tools || []).map((t) => t.name));
+  for (const required of ["get_polymarket_perps_funding", "get_top_funding_arbs"]) {
+    assert.ok(names.has(required), `funding /mcp missing tool ${required}`);
+  }
 });
