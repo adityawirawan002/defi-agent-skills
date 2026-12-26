@@ -215,3 +215,22 @@ test("live smoke: Polymarket Perps Funding API & MCP tools", { skip: SKIP_LIVE }
     assert.ok(names.has(required), `funding /mcp missing tool ${required}`);
   }
 });
+
+test("live smoke: Sharp & FundingRadar JSON Feed 1.1 endpoints", { skip: SKIP_LIVE }, async () => {
+  for (const feedUrl of [
+    "https://sharp.monis.dpdns.org/feed.json",
+    "https://funding.monis.dpdns.org/feed.json",
+  ]) {
+    const res = await fetch(feedUrl, {
+      headers: { Accept: "application/feed+json, application/json" },
+    });
+    assert.equal(res.status, 200, `${feedUrl} should return HTTP 200`);
+    const feed = await res.json();
+    assert.equal(
+      feed.version,
+      "https://jsonfeed.org/version/1.1",
+      `${feedUrl} should conform to JSON Feed 1.1`
+    );
+    assert.ok(Array.isArray(feed.items) && feed.items.length >= 1, `${feedUrl} should contain >= 1 item`);
+  }
+});

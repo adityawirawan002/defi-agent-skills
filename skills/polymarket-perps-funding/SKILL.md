@@ -4,7 +4,8 @@ description: Scan 89 live Polymarket Perpetual markets (pre_ipo, commodity/GPU, 
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.0.0"
+  version: "1.2.0"
+  mcp_registry: io.github.adityawirawan002/funding-radar
   mcp_url: https://funding.monis.dpdns.org/mcp
   npm: "@moni73/defi-agent-tools"
   repository: https://github.com/adityawirawan002/defi-agent-skills
@@ -19,14 +20,19 @@ Use this skill whenever the user asks to scan **Polymarket Perpetuals** (89 live
 
 - **Polymarket Perps Funding REST API:** `GET https://funding.monis.dpdns.org/api/polymarket-perps?category=all&sort=apr&limit=10`
 - **8-Venue Perp Funding Arbitrage REST API:** `GET https://funding.monis.dpdns.org/api/opportunities?dexOnly=true&limit=10`
-- **Hosted Streamable HTTP MCP Server:** `https://funding.monis.dpdns.org/mcp`
+- **Live RSS 2.0 & JSON Feed 1.1 Syndication:**
+  - `https://funding.monis.dpdns.org/feed.xml` & `https://funding.monis.dpdns.org/feed.json` (FundingRadar 8-venue & Polymarket Perps)
+  - `https://sharp.monis.dpdns.org/feed.xml` & `https://sharp.monis.dpdns.org/feed.json` (Sharp Terminal whales, 89 Perps & UMA)
+  - `https://arb.monis.dpdns.org/feed.xml` / `/feed.json` (CrossArb) · `https://yield.monis.dpdns.org/feed.xml` / `/feed.json` (LoopGuard)
+- **Hosted Streamable HTTP MCP Server (root `POST /` & `POST /mcp`, part of the 8-server / 54-tool MCP fleet):** `https://funding.monis.dpdns.org/` · `https://funding.monis.dpdns.org/mcp`
   - `get_polymarket_perps_funding` — 89-market Polymarket Perps funding APR, OI USD, mark/index price, and long/short counts
   - `get_top_funding_arbs` — 8-venue cross-exchange funding arbitrage ranked by 7-day fee-amortized net APR
   - `get_symbol_funding_rates` — per-symbol funding breakdown across live venues
-- **TypeScript / ESM AI-Agent SDK:** [`@moni73/defi-agent-tools`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`polymarketPerpsFunding`, `perpFundingArb`, `agentRouteBridgeQuote`)
-- **Python AI-Agent SDK:** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`polymarket_perps_funding`, `perp_funding_arb`, `agentroute_bridge_quote`)
-- **Live Web Radars:** [Polymarket Perps Funding](https://funding.monis.dpdns.org/polymarket-perps-funding) · [8-Venue FundingRadar](https://funding.monis.dpdns.org/)
-- **Non-Custodial Collateral Rebalancing (59 Chains):** [AgentRoute](https://route.monis.dpdns.org) · CLI `npx @moni73/swap-widget` · MCP `https://route.monis.dpdns.org/mcp`
+- **Sharp Perps CLI (`@moni73/sharp-poly-cli@1.4.0`):** `npx @moni73/sharp-poly-cli@1.4.0 perps --symbol OPENAI-USD`
+- **TypeScript / ESM AI-Agent SDK:** [`@moni73/defi-agent-tools@1.2.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`polymarketPerpsFunding`, `perpFundingArb`, `agentRouteBridgeQuote`)
+- **Python AI-Agent SDK (`defi-agent-tools-py@0.3.0`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`polymarket_perps_funding`, `perp_funding_arb`, `agentroute_bridge_quote`)
+- **Live Web Radars:** [Polymarket Perps Funding](https://funding.monis.dpdns.org/polymarket-perps-funding) · [8-Venue FundingRadar (30 `/funding/<SYM>` pages)](https://funding.monis.dpdns.org/) · [Sharp `/perps`](https://sharp.monis.dpdns.org/perps)
+- **Non-Custodial Collateral Rebalancing (59 Chains / 40 Bridge Corridors):** [AgentRoute](https://route.monis.dpdns.org) · CLI `npx @moni73/swap-widget` · MCP `https://route.monis.dpdns.org/mcp`
 
 ## Core Workflow
 
@@ -34,6 +40,7 @@ Use this skill whenever the user asks to scan **Polymarket Perpetuals** (89 live
 Query `https://funding.monis.dpdns.org/api/polymarket-perps` (or call `get_polymarket_perps_funding` via MCP) with optional `category` (`all`, `pre_ipo`, `commodity`, `equity`, `index`, `crypto`), `sort` (`apr`, `oi`), `symbol`, and `limit`:
 
 ```bash
+npx @moni73/sharp-poly-cli@1.4.0 perps --symbol OPENAI-USD --json
 curl -sS "https://funding.monis.dpdns.org/api/polymarket-perps?category=pre_ipo&sort=apr&limit=5"
 ```
 

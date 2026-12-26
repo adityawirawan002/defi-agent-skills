@@ -4,7 +4,7 @@ description: Quote, compare, and build non-custodial unsigned swap and bridge tr
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.0.0"
+  version: "1.2.0"
   mcp_registry: io.github.adityawirawan002/agentroute
   npm: "@moni73/swap-widget"
   repository: https://github.com/adityawirawan002/cross-chain-swap-widget
@@ -18,10 +18,13 @@ Use this skill whenever the user needs live multi-chain swap quotes, cross-chain
 
 1. **CLI (`@moni73/swap-widget` / `agentroute-cli`, zero dependencies, Node 18+):**
    - Run directly via `npx @moni73/swap-widget <command>`.
-2. **Official MCP Server (`io.github.adityawirawan002/agentroute`):**
-   - **Remote Streamable HTTP:** `https://route.monis.dpdns.org/mcp`
-3. **REST API & Web UI:** `https://route.monis.dpdns.org`
-4. **Drop-In Web Component Demo:** `https://adityawirawan002.github.io/cross-chain-swap-widget/`
+2. **Official MCP Server (`io.github.adityawirawan002/agentroute` `v2.3.1`, 8 live tools — part of the 8-server / 54-tool root JSON-RPC 2.0 MCP fleet):**
+   - **Remote Streamable HTTP (root `POST /` or `POST /mcp`):** `https://route.monis.dpdns.org/` · `https://route.monis.dpdns.org/mcp`
+3. **Live Syndication Feeds (40 Bridge Corridors):**
+   - `https://route.monis.dpdns.org/feed.xml` (RSS 2.0) · `https://route.monis.dpdns.org/feed.json` (JSON Feed 1.1)
+4. **AI-Agent SDKs:** [`@moni73/defi-agent-tools@1.2.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (TS/ESM) · [`defi-agent-tools-py@0.3.0`](https://github.com/adityawirawan002/defi-agent-tools-py) (Python)
+5. **REST API, 40 Bridge Corridors & Web UI:** `https://route.monis.dpdns.org` (e.g. [`/bridge/base-to-polygon`](https://route.monis.dpdns.org/bridge/base-to-polygon), [`/bridge/solana-to-base`](https://route.monis.dpdns.org/bridge/solana-to-base))
+6. **Drop-In Web Component Demo:** `https://adityawirawan002.github.io/cross-chain-swap-widget/`
 
 ## Core Workflows
 
