@@ -4,7 +4,7 @@ description: Scan 89 live Polymarket Perpetual markets (pre_ipo, commodity/GPU, 
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.3.0"
+  version: "1.3.1"
   mcp_registry: io.github.adityawirawan002/funding-radar
   mcp_url: https://funding.monis.dpdns.org/mcp
   npm: "@moni73/defi-agent-tools"
@@ -28,11 +28,12 @@ Use this skill whenever the user asks to scan **Polymarket Perpetuals** (89 live
   - `get_polymarket_perps_funding` — 89-market Polymarket Perps funding APR, OI USD, mark/index price, and long/short counts
   - `get_top_funding_arbs` — 8-venue cross-exchange funding arbitrage ranked by 7-day fee-amortized net APR
   - `get_symbol_funding_rates` — per-symbol funding breakdown across live venues
-- **Sharp Perps CLI (`@moni73/sharp-poly-cli@1.4.1`):** `npx @moni73/sharp-poly-cli@1.4.1 perps --symbol OPENAI-USD`
-- **TypeScript / ESM AI-Agent SDK:** [`@moni73/defi-agent-tools@1.3.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`polymarketPerpsFunding`, `perpFundingArb`, `agentRouteBridgeQuote`)
-- **Python AI-Agent SDK (`defi-agent-tools-py@0.4.0`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`polymarket_perps_funding`, `perp_funding_arb`, `agentroute_bridge_quote`)
+- **Sharp Perps CLI (`@moni73/sharp-poly-cli@1.4.2`):** `npx @moni73/sharp-poly-cli@1.4.2 perps --symbol OPENAI-USD`
+- **TypeScript / ESM AI-Agent SDK:** [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`polymarketPerpsFunding`, `perpFundingArb`, `agentRouteBridgeQuote`)
+- **Python AI-Agent SDK (`defi-agent-tools-py@0.4.1`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`polymarket_perps_funding`, `perp_funding_arb`, `agentroute_bridge_quote`)
+- **HF Open Datasets:** [`Moni73/polymarket-whale-uma-perps-snapshot`](https://huggingface.co/datasets/Moni73/polymarket-whale-uma-perps-snapshot) · [`Moni73/solana-rug-safety-and-defi-funding-snapshot`](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot)
 - **Live Web Radars:** [Polymarket Perps Funding](https://funding.monis.dpdns.org/polymarket-perps-funding) · [8-Venue FundingRadar (30 `/funding/<SYM>` pages)](https://funding.monis.dpdns.org/) · [Sharp `/perps`](https://sharp.monis.dpdns.org/perps)
-- **Non-Custodial Collateral Rebalancing (59 Chains / 40 Bridge Corridors):** [AgentRoute](https://route.monis.dpdns.org) · CLI `npx @moni73/swap-widget` · MCP `https://route.monis.dpdns.org/mcp`
+- **Non-Custodial Collateral Rebalancing (59 Chains / 40 Bridge Corridors):** [AgentRoute](https://route.monis.dpdns.org) · CLI `npx @moni73/swap-widget@1.1.0` · MCP `https://route.monis.dpdns.org/mcp`
 
 ## Core Workflow
 
@@ -40,7 +41,7 @@ Use this skill whenever the user asks to scan **Polymarket Perpetuals** (89 live
 Query `https://funding.monis.dpdns.org/api/polymarket-perps` (or call `get_polymarket_perps_funding` via MCP) with optional `category` (`all`, `pre_ipo`, `commodity`, `equity`, `index`, `crypto`), `sort` (`apr`, `oi`), `symbol`, and `limit`:
 
 ```bash
-npx @moni73/sharp-poly-cli@1.4.1 perps --symbol OPENAI-USD --json
+npx @moni73/sharp-poly-cli@1.4.2 perps --symbol OPENAI-USD --json
 curl -sS "https://funding.monis.dpdns.org/api/polymarket-perps?category=pre_ipo&sort=apr&limit=5"
 ```
 

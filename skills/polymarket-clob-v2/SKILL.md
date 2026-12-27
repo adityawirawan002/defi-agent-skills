@@ -4,7 +4,7 @@ description: Scan live Polymarket whale prints, top-whales leaderboard, wallet m
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.4.1"
+  version: "1.4.2"
   mcp_registry: io.github.adityawirawan002/sharp-polymarket
   npm: "@moni73/sharp-poly-cli"
   repository: https://github.com/adityawirawan002/sharp-poly-cli
@@ -16,16 +16,17 @@ Use this skill whenever the user asks to research Polymarket orderflow, monitor 
 
 ## Access Surfaces (Zero API Keys, Zero KYC)
 
-1. **CLI (`@moni73/sharp-poly-cli@1.4.1`, zero dependencies, Node 20+):**
-   - Run directly via `npx @moni73/sharp-poly-cli@1.4.1 <command>` (incl. `perps --symbol OPENAI-USD`).
-2. **Official MCP Server (`io.github.adityawirawan002/sharp-polymarket` `v1.4.1`, 11 live tools — part of the 8-server / 54-tool root JSON-RPC 2.0 MCP fleet):**
+1. **CLI (`@moni73/sharp-poly-cli@1.4.2`, zero dependencies, Node 20+):**
+   - Run directly via `npx @moni73/sharp-poly-cli@1.4.2 <command>` (incl. `perps --symbol OPENAI-USD`).
+2. **Official MCP Server (`io.github.adityawirawan002/sharp-polymarket` `v1.4.2`, 11 live tools — part of the 8-server / 54-tool root JSON-RPC 2.0 MCP fleet):**
    - **Remote Streamable HTTP (root `POST /` or `POST /mcp`):** `https://sharp.monis.dpdns.org/` · `https://sharp.monis.dpdns.org/mcp`
-   - **Local stdio bridge:** `npx -y @moni73/sharp-poly-cli@1.4.1 mcp`
+   - **Local stdio bridge:** `npx -y @moni73/sharp-poly-cli@1.4.2 mcp`
 3. **Live Syndication Feeds (RSS 2.0 & JSON Feed 1.1):**
    - `https://sharp.monis.dpdns.org/feed.xml` (RSS 2.0) · `https://sharp.monis.dpdns.org/feed.json` (JSON Feed 1.1) — lightweight polling alternative for whales, 89 Perps, and UMA disputes.
 4. **TypeScript & Python Automation / Agent Toolpacks:**
-   - **TypeScript / ESM SDK:** [`@moni73/defi-agent-tools@1.3.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (13 live tools)
-   - **Python SDK (`v0.4.0`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`defi-agent-tools-py@0.4.0`, 13 live tools for OpenAI / LangChain / CrewAI)
+   - **TypeScript / ESM SDK:** [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (15 live tools with 1-click execution deep links)
+   - **Python SDK (`v0.4.1`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`defi-agent-tools-py@0.4.1`, 15 live tools for OpenAI / LangChain / CrewAI / AutoGen)
+   - **HF Open Datasets:** [`Moni73/polymarket-whale-uma-perps-snapshot`](https://huggingface.co/datasets/Moni73/polymarket-whale-uma-perps-snapshot) · [`Moni73/solana-rug-safety-and-defi-funding-snapshot`](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot)
    - **Copy-Trading Bot:** [`adityawirawan002/polymarket-copy-trading-bot`](https://github.com/adityawirawan002/polymarket-copy-trading-bot) (dry-run by default)
    - **Whale & UMA Alert Bot:** [`adityawirawan002/polymarket-whale-alert-bot`](https://github.com/adityawirawan002/polymarket-whale-alert-bot)
 5. **Web Terminal, 89 Perps & Copy Whales:** `https://sharp.monis.dpdns.org` (`/perps`, `/copy-whales`, `/uma-disputes`) · GitHub Pages: `https://adityawirawan002.github.io/sharp-poly-cli/` · HF Space: `https://huggingface.co/spaces/Moni73/polymarket-whale-radar`
@@ -81,7 +82,7 @@ MCP equivalent: call `sharp_scan_uma_disputes` or `get_uma_disputes`.
 Inspect live Polymarket Perpetuals (Pre-IPO AI such as `OPENAI-USD`, GPU compute `H100-USD`, equities, indices, and crypto) directly from the CLI or `/perps`:
 
 ```bash
-npx @moni73/sharp-poly-cli@1.4.1 perps --symbol OPENAI-USD --json
+npx @moni73/sharp-poly-cli@1.4.2 perps --symbol OPENAI-USD --json
 ```
 
 Live syndication feed: `curl -sS https://sharp.monis.dpdns.org/feed.json` (JSON Feed 1.1) or `https://sharp.monis.dpdns.org/feed.xml` (RSS 2.0).

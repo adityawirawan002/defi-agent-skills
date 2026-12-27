@@ -4,7 +4,7 @@ description: Quote, compare, and build non-custodial unsigned swap and bridge tr
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.3.0"
+  version: "1.3.1"
   mcp_registry: io.github.adityawirawan002/agentroute
   npm: "@moni73/swap-widget"
   repository: https://github.com/adityawirawan002/cross-chain-swap-widget
@@ -16,13 +16,14 @@ Use this skill whenever the user needs live multi-chain swap quotes, cross-chain
 
 ## Access Surfaces (Zero API Keys, Zero KYC)
 
-1. **CLI (`@moni73/swap-widget` / `agentroute-cli`, zero dependencies, Node 18+):**
-   - Run directly via `npx @moni73/swap-widget <command>`.
+1. **CLI (`@moni73/swap-widget@1.1.0` / `agentroute-cli`, zero dependencies, Node 18+):**
+   - Run directly via `npx @moni73/swap-widget@1.1.0 <command>`.
 2. **Official MCP Server (`io.github.adityawirawan002/agentroute` `v2.3.1`, 8 live tools — part of the 8-server / 54-tool root JSON-RPC 2.0 MCP fleet):**
    - **Remote Streamable HTTP (root `POST /` or `POST /mcp`):** `https://route.monis.dpdns.org/` · `https://route.monis.dpdns.org/mcp`
 3. **Live Syndication Feeds (40 Bridge Corridors):**
    - `https://route.monis.dpdns.org/feed.xml` (RSS 2.0) · `https://route.monis.dpdns.org/feed.json` (JSON Feed 1.1)
-4. **AI-Agent SDKs:** [`@moni73/defi-agent-tools@1.3.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (TS/ESM) · [`defi-agent-tools-py@0.4.0`](https://github.com/adityawirawan002/defi-agent-tools-py) (Python)
+4. **AI-Agent SDKs:** [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (TS/ESM) · [`defi-agent-tools-py@0.4.1`](https://github.com/adityawirawan002/defi-agent-tools-py) (Python)
+   - **HF Open Datasets:** [`Moni73/polymarket-whale-uma-perps-snapshot`](https://huggingface.co/datasets/Moni73/polymarket-whale-uma-perps-snapshot) · [`Moni73/solana-rug-safety-and-defi-funding-snapshot`](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot)
 5. **REST API, 40 Bridge Corridors & Web UI:** `https://route.monis.dpdns.org` (e.g. [`/bridge/base-to-polygon`](https://route.monis.dpdns.org/bridge/base-to-polygon), [`/bridge/solana-to-base`](https://route.monis.dpdns.org/bridge/solana-to-base))
 6. **Drop-In Web Component Demo:** `https://adityawirawan002.github.io/cross-chain-swap-widget/`
 
@@ -86,7 +87,7 @@ MCP equivalent: `build_swap_transaction`.
 When building a dApp or docs site that needs embedded swaps/bridges:
 
 ```html
-<script type="module" src="https://unpkg.com/@moni73/swap-widget@1.0.0/src/widget.js"></script>
+<script type="module" src="https://unpkg.com/@moni73/swap-widget@1.1.0/src/widget.js"></script>
 <moni-swap-widget theme="dark" default-chain="base" default-in="ETH" default-out="USDC" default-amount="0.01"></moni-swap-widget>
 ```
 

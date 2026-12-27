@@ -4,7 +4,7 @@ description: Run pre-swap Solana Rug Shield safety checks (mint/freeze authority
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.3.0"
+  version: "1.3.1"
   mcp_registry: io.github.adityawirawan002/solana-rug-swap
   npm: "@moni73/solana-rug-swap-mcp"
   repository: https://github.com/adityawirawan002/moni-swap
@@ -23,9 +23,10 @@ Use this skill whenever the user asks to check a Solana SPL/Token-2022 mint for 
 - **Service Health & Fee Config:** `GET https://swap.monis.dpdns.org/api/health`
 - **Live Top-50 Verified Solana Token Syndication Feeds:** `https://swap.monis.dpdns.org/feed.xml` (RSS 2.0) · `https://swap.monis.dpdns.org/feed.json` (JSON Feed 1.1)
 - **Web Rug-Shield + Top-50 Token Directory (Deep Link):** `https://swap.monis.dpdns.org/token/<MINT>`
-- **Official MCP Server (`io.github.adityawirawan002/solana-rug-swap` `v1.0.1`, 4 live tools — part of the 8-server / 54-tool root JSON-RPC 2.0 MCP fleet):** Remote root `https://swap.monis.dpdns.org/` or `https://swap.monis.dpdns.org/mcp`, or stdio `npx -y @moni73/solana-rug-swap-mcp@1.0.1`
-- **TypeScript / ESM AI-Agent SDK:** [`@moni73/defi-agent-tools@1.3.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`solanaRugCheck`, `solanaSwapQuote`)
-- **Python AI-Agent SDK (`defi-agent-tools-py@0.4.0`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`solana_rug_check`, `solana_swap_quote`, `solana_safe_swap_plan`)
+- **Official MCP Server (`io.github.adityawirawan002/solana-rug-swap` `v1.0.2`, 4 live tools — part of the 8-server / 54-tool root JSON-RPC 2.0 MCP fleet):** Remote root `https://swap.monis.dpdns.org/` or `https://swap.monis.dpdns.org/mcp`, or stdio `npx -y @moni73/solana-rug-swap-mcp@1.0.2`
+- **TypeScript / ESM AI-Agent SDK:** [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`solanaRugCheck`, `solanaSwapQuote`, `solanaSafeSwapPlan`)
+- **Python AI-Agent SDK (`defi-agent-tools-py@0.4.1`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`solana_rug_check`, `solana_swap_quote`, `solana_safe_swap_plan`)
+- **HF Open Datasets:** [`Moni73/solana-rug-safety-and-defi-funding-snapshot`](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot) · [`Moni73/polymarket-whale-uma-perps-snapshot`](https://huggingface.co/datasets/Moni73/polymarket-whale-uma-perps-snapshot)
 - **MCP Deep-Link Helper:** `get_solana_safety_swap_link` on `https://route.monis.dpdns.org/mcp`
 
 ## Mandatory Pre-Swap Workflow
