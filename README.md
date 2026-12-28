@@ -38,6 +38,25 @@ mkdir -p .claude/skills/polymarket-clob-v2 && curl -fsSL https://raw.githubuserc
 
 ## MCP Client Configuration (Claude Desktop / Cursor / Windsurf / VS Code)
 
+All-in-one **15-tool zero-dependency stdio MCP server** (`io.github.adityawirawan002/defi-agent-tools` in the Official MCP Registry):
+
+```json
+{
+  "mcpServers": {
+    "defi-agent-tools": {
+      "command": "npx",
+      "args": ["-y", "@moni73/defi-agent-tools"]
+    },
+    "defi-agent-tools-py": {
+      "command": "python3",
+      "args": ["-m", "defi_agent_tools.mcp"]
+    }
+  }
+}
+```
+
+Or connect individually to our per-rail CLI & hosted Streamable HTTP MCP servers:
+
 ```json
 {
   "mcpServers": {
@@ -89,8 +108,8 @@ Poll structured real-time DeFi & prediction-market updates directly in cron jobs
 - **AgentRoute (40 Live Cross-Chain Bridge Corridors):** [`https://route.monis.dpdns.org/feed.xml`](https://route.monis.dpdns.org/feed.xml) · [`https://route.monis.dpdns.org/feed.json`](https://route.monis.dpdns.org/feed.json)
 
 **SDKs, CLIs, Starter Kits, Bots, 7 Hugging Face Spaces & 2 Open Datasets:**
-- [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) ([GitHub](https://github.com/adityawirawan002/defi-agent-tools)) — zero-dependency ESM/TypeScript toolpack (15 live tools with 1-click non-custodial execution deep links & Sharp `/api/perps` symbol parity) + [interactive GitHub Pages playground](https://adityawirawan002.github.io/defi-agent-tools/).
-- [`defi-agent-tools-py@0.4.1`](https://github.com/adityawirawan002/defi-agent-tools-py) — zero-dependency Python toolpack (15 live tools with 1-click execution deep links for OpenAI Agents SDK, LangChain, CrewAI, AutoGen, Anthropic Claude).
+- [`@moni73/defi-agent-tools@1.4.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) ([GitHub](https://github.com/adityawirawan002/defi-agent-tools)) — zero-dependency ESM/TypeScript toolpack & **1-command 15-tool stdio MCP server** (`npx -y @moni73/defi-agent-tools`, Official MCP Registry `io.github.adityawirawan002/defi-agent-tools`) with 1-click non-custodial execution deep links & Sharp `/api/perps` symbol parity + [interactive GitHub Pages playground](https://adityawirawan002.github.io/defi-agent-tools/).
+- [`defi-agent-tools-py@0.5.0`](https://github.com/adityawirawan002/defi-agent-tools-py) — zero-dependency Python toolpack & **built-in 15-tool stdio MCP server** (`python3 -m defi_agent_tools.mcp` / `defi-agent-tools-mcp`, 15 live tools with 1-click execution deep links for OpenAI Agents SDK, LangChain, CrewAI, AutoGen, Anthropic Claude).
 - [`@moni73/sharp-poly-cli@1.4.2`](https://www.npmjs.com/package/@moni73/sharp-poly-cli) ([GitHub](https://github.com/adityawirawan002/sharp-poly-cli)) — Polymarket CLOB V2 & 89-market Perps CLI/MCP (`npx @moni73/sharp-poly-cli@1.4.2 perps --symbol OPENAI-USD`).
 - [`@moni73/solana-rug-swap-mcp@1.0.2`](https://www.npmjs.com/package/@moni73/solana-rug-swap-mcp) ([GitHub](https://github.com/adityawirawan002/solana-rug-swap-mcp)) — Solana SPL/Token-2022 Rug-Shield & Jupiter Ultra V2 MCP server + [interactive GitHub Pages playground](https://adityawirawan002.github.io/solana-rug-swap-mcp/).
 - [`@moni73/swap-widget@1.1.0`](https://www.npmjs.com/package/@moni73/swap-widget) ([GitHub](https://github.com/adityawirawan002/cross-chain-swap-widget)) — 59-chain AgentRoute CLI (`agentroute-cli`) & zero-dependency `<moni-swap-widget>` web component.
@@ -106,7 +125,7 @@ Poll structured real-time DeFi & prediction-market updates directly in cron jobs
 | Skill | Path | Primary CLI / API / MCP | Capabilities | Transparent Fee (Executed Trades Only) |
 |---|---|---|---|---|
 | **Polymarket CLOB V2** | [`skills/polymarket-clob-v2/SKILL.md`](./skills/polymarket-clob-v2/SKILL.md) | [`Sharp v2.4.0`](https://sharp.monis.dpdns.org/) (`/perps`, `/copy-whales`, `/uma-disputes`, `/feed.xml`, `/feed.json`) · [`@moni73/sharp-poly-cli@1.4.2`](https://github.com/adityawirawan002/sharp-poly-cli) · [`polymarket-clob-v2-starter`](https://github.com/adityawirawan002/polymarket-clob-v2-starter) · MCP `io.github.adityawirawan002/sharp-polymarket` `v1.4.2` (11 tools, root `POST /` & `/mcp`) | Live whale scanner, `top-whales` leaderboard, `mirror` wallet copy-trading, 89 Polymarket Perps (`perps --symbol OPENAI-USD`), multi-wallet convergence clusters, UMA OracleWatch disputes, CLOB V2 VWAP & Quarter-Kelly sizing, local EIP-712 CLOB V2 order signing | **15 bps taker / 5 bps maker** CLOB V2 builder code (`0xa5fb3000...ad1a88`) |
-| **Polymarket Perps Funding & 8-Venue Arb** | [`skills/polymarket-perps-funding/SKILL.md`](./skills/polymarket-perps-funding/SKILL.md) | [`Sharp /perps`](https://sharp.monis.dpdns.org/perps) · [`@moni73/sharp-poly-cli@1.4.2`](https://github.com/adityawirawan002/sharp-poly-cli) · [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) · [`defi-agent-tools-py@0.4.1`](https://github.com/adityawirawan002/defi-agent-tools-py) · MCP `io.github.adityawirawan002/funding-radar` (root `POST /` & `/mcp`) · `/feed.xml` & `/feed.json` | 89-market Polymarket Perps 1h funding APR & OI (`pre_ipo`, `commodity`/GPU, `equity`, `index`, `crypto`), 8-venue perp funding-rate arb (`dexOnly`), 30 `/funding/<SYM>` pages, non-custodial 59-chain collateral rebalancing via AgentRoute | **100% free** scans, feeds & MCP; **20–40 bps** only on executed AgentRoute swaps/bridges |
+| **Polymarket Perps Funding & 8-Venue Arb** | [`skills/polymarket-perps-funding/SKILL.md`](./skills/polymarket-perps-funding/SKILL.md) | [`Sharp /perps`](https://sharp.monis.dpdns.org/perps) · [`@moni73/sharp-poly-cli@1.4.2`](https://github.com/adityawirawan002/sharp-poly-cli) · [`@moni73/defi-agent-tools@1.4.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`npx -y @moni73/defi-agent-tools`, MCP Registry `io.github.adityawirawan002/defi-agent-tools`) · [`defi-agent-tools-py@0.5.0`](https://github.com/adityawirawan002/defi-agent-tools-py) (`python3 -m defi_agent_tools.mcp`) · MCP `io.github.adityawirawan002/funding-radar` (root `POST /` & `/mcp`) · `/feed.xml` & `/feed.json` | 89-market Polymarket Perps 1h funding APR & OI (`pre_ipo`, `commodity`/GPU, `equity`, `index`, `crypto`), 8-venue perp funding-rate arb (`dexOnly`), 30 `/funding/<SYM>` pages, non-custodial 59-chain collateral rebalancing via AgentRoute | **100% free** scans, feeds & MCP; **20–40 bps** only on executed AgentRoute swaps/bridges |
 | **59-Chain AgentRoute** | [`skills/cross-chain-agentroute/SKILL.md`](./skills/cross-chain-agentroute/SKILL.md) | [`@moni73/swap-widget@1.1.0`](https://github.com/adityawirawan002/cross-chain-swap-widget) (`agentroute-cli`) · MCP `io.github.adityawirawan002/agentroute` `v2.3.1` (8 tools, root `POST /` & `/mcp`) · `/feed.xml` & `/feed.json` | 59-chain bridge comparisons across **40 live `/bridge/<from>-to-<to>` corridors** (incl. `/bridge/base-to-polygon`; Relay, Across, deBridge, LI.FI, Mayan), 7-chain DEX aggregation (KyberSwap, ParaSwap v6.2, 0x v2, Jupiter Ultra V2), MEV-protected CoW Swap quotes, unsigned calldata | **20–40 bps net** protocol-native integrator fee (quotes, feeds & builds free) |
 | **Solana Rug Shield + Swap** | [`skills/solana-rug-swap/SKILL.md`](./skills/solana-rug-swap/SKILL.md) | [`@moni73/solana-rug-swap-mcp@1.0.2`](https://github.com/adityawirawan002/solana-rug-swap-mcp) · MCP `io.github.adityawirawan002/solana-rug-swap` `v1.0.2` (4 tools, root `POST /` & `/mcp`) · [`solana-token-rug-monitor`](https://github.com/adityawirawan002/solana-token-rug-monitor) · [`moni-swap`](https://github.com/adityawirawan002/moni-swap) (Top-50 verified tokens, `/feed.xml` & `/feed.json`) | Pre-swap SPL/Token-2022 mint & freeze authority checks, Top-50 verified Solana token safety directory, DexScreener liquidity/age/ratio rubric, GitHub Actions Discord/Telegram watchlist alerts, atomic safe swap plans, non-custodial Jupiter Ultra V2 quote & execute | **0.50% gross / 0.40% net** Jupiter Referral PDA (safety, feeds & quotes free) |
 

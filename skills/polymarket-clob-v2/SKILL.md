@@ -24,8 +24,8 @@ Use this skill whenever the user asks to research Polymarket orderflow, monitor 
 3. **Live Syndication Feeds (RSS 2.0 & JSON Feed 1.1):**
    - `https://sharp.monis.dpdns.org/feed.xml` (RSS 2.0) · `https://sharp.monis.dpdns.org/feed.json` (JSON Feed 1.1) — lightweight polling alternative for whales, 89 Perps, and UMA disputes.
 4. **TypeScript & Python Automation / Agent Toolpacks:**
-   - **TypeScript / ESM SDK:** [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (15 live tools with 1-click execution deep links)
-   - **Python SDK (`v0.4.1`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`defi-agent-tools-py@0.4.1`, 15 live tools for OpenAI / LangChain / CrewAI / AutoGen)
+   - **TypeScript / ESM SDK & 15-Tool Stdio MCP (`io.github.adityawirawan002/defi-agent-tools`):** [`@moni73/defi-agent-tools@1.4.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (`npx -y @moni73/defi-agent-tools`, 15 live tools with 1-click execution deep links)
+   - **Python SDK & 15-Tool Stdio MCP (`v0.5.0`):** [`adityawirawan002/defi-agent-tools-py`](https://github.com/adityawirawan002/defi-agent-tools-py) (`defi-agent-tools-py@0.5.0`, `python3 -m defi_agent_tools.mcp`, 15 live tools for OpenAI / LangChain / CrewAI / AutoGen)
    - **HF Open Datasets:** [`Moni73/polymarket-whale-uma-perps-snapshot`](https://huggingface.co/datasets/Moni73/polymarket-whale-uma-perps-snapshot) · [`Moni73/solana-rug-safety-and-defi-funding-snapshot`](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot)
    - **Copy-Trading Bot:** [`adityawirawan002/polymarket-copy-trading-bot`](https://github.com/adityawirawan002/polymarket-copy-trading-bot) (dry-run by default)
    - **Whale & UMA Alert Bot:** [`adityawirawan002/polymarket-whale-alert-bot`](https://github.com/adityawirawan002/polymarket-whale-alert-bot)

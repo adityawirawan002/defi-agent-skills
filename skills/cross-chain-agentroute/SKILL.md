@@ -4,7 +4,7 @@ description: Quote, compare, and build non-custodial unsigned swap and bridge tr
 license: MIT
 metadata:
   author: adityawirawan002
-  version: "1.3.1"
+  version: "1.4.0"
   mcp_registry: io.github.adityawirawan002/agentroute
   npm: "@moni73/swap-widget"
   repository: https://github.com/adityawirawan002/cross-chain-swap-widget
@@ -22,7 +22,7 @@ Use this skill whenever the user needs live multi-chain swap quotes, cross-chain
    - **Remote Streamable HTTP (root `POST /` or `POST /mcp`):** `https://route.monis.dpdns.org/` · `https://route.monis.dpdns.org/mcp`
 3. **Live Syndication Feeds (40 Bridge Corridors):**
    - `https://route.monis.dpdns.org/feed.xml` (RSS 2.0) · `https://route.monis.dpdns.org/feed.json` (JSON Feed 1.1)
-4. **AI-Agent SDKs:** [`@moni73/defi-agent-tools@1.3.1`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (TS/ESM) · [`defi-agent-tools-py@0.4.1`](https://github.com/adityawirawan002/defi-agent-tools-py) (Python)
+4. **AI-Agent SDKs & 15-Tool Stdio MCP Servers:** [`@moni73/defi-agent-tools@1.4.0`](https://www.npmjs.com/package/@moni73/defi-agent-tools) (TS/ESM, 1-command `npx -y @moni73/defi-agent-tools`, Official MCP Registry `io.github.adityawirawan002/defi-agent-tools`) · [`defi-agent-tools-py@0.5.0`](https://github.com/adityawirawan002/defi-agent-tools-py) (Python, `python3 -m defi_agent_tools.mcp`)
    - **HF Open Datasets:** [`Moni73/polymarket-whale-uma-perps-snapshot`](https://huggingface.co/datasets/Moni73/polymarket-whale-uma-perps-snapshot) · [`Moni73/solana-rug-safety-and-defi-funding-snapshot`](https://huggingface.co/datasets/Moni73/solana-rug-safety-and-defi-funding-snapshot)
 5. **REST API, 40 Bridge Corridors & Web UI:** `https://route.monis.dpdns.org` (e.g. [`/bridge/base-to-polygon`](https://route.monis.dpdns.org/bridge/base-to-polygon), [`/bridge/solana-to-base`](https://route.monis.dpdns.org/bridge/solana-to-base))
 6. **Drop-In Web Component Demo:** `https://adityawirawan002.github.io/cross-chain-swap-widget/`
